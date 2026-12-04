@@ -1,8 +1,8 @@
 class Snapdunk < Formula
   desc "Snapshot an install and package the changes as a macOS .pkg or .dmg"
   homepage "https://github.com/jessejwatson/snapdunk"
-  url "https://github.com/jessejwatson/snapdunk/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "e63799ec7993ceef37b07f4e16d07940c701b00e4a26a6e58bbd8d28546d15b6"
+  url "https://github.com/jessejwatson/snapdunk/archive/refs/tags/v0.1.2.tar.gz"
+  sha256 "c7c756a14a066aa13f0d18f02cd465f319da2a0572e9886aa7fed95077a00580"
   license "MIT"
 
   livecheck do
