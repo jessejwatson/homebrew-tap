@@ -1,0 +1,43 @@
+class QuaverBeta < Formula
+  desc "Sync a Navidrome library to a Quaver music player (beta channel)"
+  homepage "https://github.com/jessejwatson/rockbox"
+  url "https://github.com/jessejwatson/rockbox/releases/download/v0.2.0-beta.2/quaver-companion-0.2.0-beta.2.tar.gz"
+  version "0.2.0-beta.2"
+  sha256 "deb978e60be19ac272c4e96334d615cd79b988f435044f077484a38ca98f84e8"
+  license "GPL-2.0-or-later"
+
+  depends_on "go" => :build
+
+  conflicts_with "quaver", because: "both install the `quaver` binary"
+
+  def install
+    ldflags = %W[
+      -s -w
+      -X main.Version=#{version}
+      -X quaver/internal/config.DefaultUpdateFeed=https://api.github.com/repos/jessejwatson/rockbox/releases/latest
+      -X quaver/internal/config.DefaultChannel=beta
+    ]
+    system "go", "build", *std_go_args(output: bin/"quaver", ldflags:), "./cmd/quaver"
+  end
+
+  def caveats
+    <<~EOS
+      Run `quaver` to add your Navidrome server and set up your card.
+      Beta channel: `quaver install` and the Updates screen install the
+      newest firmware release, including prereleases.
+      To sync automatically whenever the card is plugged in:
+        brew services start quaver-beta
+    EOS
+  end
+
+  service do
+    run [opt_bin/"quaver", "agent"]
+    keep_alive true
+    log_path var/"log/quaver-beta-agent.log"
+    error_log_path var/"log/quaver-beta-agent.log"
+  end
+
+  test do
+    assert_match "quaver #{version} (channel beta)", shell_output("#{bin}/quaver version")
+  end
+end
