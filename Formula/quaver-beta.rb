@@ -1,9 +1,9 @@
 class QuaverBeta < Formula
   desc "Sync a Navidrome library to a Quaver music player (beta channel)"
   homepage "https://github.com/jessejwatson/rockbox"
-  url "https://github.com/jessejwatson/rockbox/releases/download/v0.2.0-beta.114/quaver-companion-0.2.0-beta.114.tar.gz"
-  version "0.2.0-beta.114"
-  sha256 "42fc07d6c5a5d2f1396147881a3ce2de78d83b6533ae41a73fd44c8755913a2c"
+  url "https://github.com/jessejwatson/rockbox/releases/download/v0.2.0-beta.117/quaver-companion-0.2.0-beta.117.tar.gz"
+  version "0.2.0-beta.117"
+  sha256 "2ba076d710a344d721d800f1228dc6609be1c054d581820171995fe355461dcc"
   license "GPL-2.0-or-later"
 
   depends_on "go" => :build
@@ -27,10 +27,9 @@ class QuaverBeta < Formula
       newest firmware release, including prereleases.
       To sync automatically whenever the card is plugged in:
         brew services start quaver-beta
-      After `brew upgrade quaver-beta`, the background agent restarts itself as
-      the new version within 5 minutes, or before its next sync (never in
-      the middle of one). To restart it at once (and once after the upgrade
-      that brings this, since an older agent doesn't restart itself):
+      After `brew upgrade quaver-beta`, restart the background agent so it runs
+      the new version (quaver also restarts an agent of another version
+      the next time you run it):
         brew services restart quaver-beta
     EOS
   end
