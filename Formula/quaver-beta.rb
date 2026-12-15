@@ -1,9 +1,9 @@
 class QuaverBeta < Formula
   desc "Sync a Navidrome library to a Quaver music player (beta channel)"
   homepage "https://github.com/jessejwatson/rockbox"
-  url "https://github.com/jessejwatson/rockbox/releases/download/v0.2.0-beta.244/quaver-companion-0.2.0-beta.244.tar.gz"
-  version "0.2.0-beta.244"
-  sha256 "7dcc780d3be2d839e62fb5eb58a0cc034c6614bbf9bc11f4ea7ba6667108ddd8"
+  url "https://github.com/jessejwatson/rockbox/releases/download/v0.2.0-beta.245/quaver-companion-0.2.0-beta.245.tar.gz"
+  version "0.2.0-beta.245"
+  sha256 "8666b80a10b4f03521e25095bd68941c56b140d8b1ac6cc88483fd13b1ec878b"
   license "GPL-2.0-or-later"
 
   depends_on "go" => :build
@@ -32,6 +32,10 @@ class QuaverBeta < Formula
       the middle of one). To restart it at once (and once after the upgrade
       that brings this, since an older agent doesn't restart itself):
         brew services restart quaver-beta
+      On a Linux server without a desktop (over SSH), run instead
+        quaver agent install
+      which also keeps the agent running after you log out, and see
+      "Linux server (headless)" in docs/quaver/INSTALL.md.
     EOS
   end
 
