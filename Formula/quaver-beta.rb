@@ -1,9 +1,9 @@
 class QuaverBeta < Formula
   desc "Sync a Navidrome library to a Quaver music player (beta channel)"
   homepage "https://github.com/jessejwatson/rockbox"
-  url "https://github.com/jessejwatson/rockbox/releases/download/v0.2.0-beta.397/quaver-companion-0.2.0-beta.397.tar.gz"
-  version "0.2.0-beta.397"
-  sha256 "9b1089e79c5570fc8b4a5eda41349d1e04c25632cab3c15142fd165a9f39dd16"
+  url "https://github.com/jessejwatson/rockbox/releases/download/v0.2.0-beta.401/quaver-companion-0.2.0-beta.401.tar.gz"
+  version "0.2.0-beta.401"
+  sha256 "087f5b04c89d2d01cc3ca0e62130a806c864f64b983d5fd6cdce751454f6b3b4"
   license "GPL-2.0-or-later"
 
   depends_on "go" => :build
